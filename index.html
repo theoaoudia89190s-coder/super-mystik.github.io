@@ -1566,8 +1566,8 @@
 
 #win-projects .proj-feature-head {
   display: flex;
-  align-items: flex-start;
-  gap: 0;
+  align-items: baseline;
+  gap: 18px;
   width: 100%;
   padding-top: 14px;
   border-top: 2px solid var(--modal-heading);
@@ -1613,6 +1613,7 @@
   max-width: none;
   margin: 0 0 22px;
 }
+
 #win-projects .pb-lead {
   font-size: 16px;
   font-weight: 500;
@@ -1622,6 +1623,7 @@
   max-width: none;
   margin: 22px 0 30px;
 }
+
 #win-projects .pb-pull {
   margin: 34px 0 0;
   padding: 0 0 0 18px;
@@ -1633,6 +1635,7 @@
   color: var(--modal-heading);
   max-width: none;
 }
+
 #win-projects .pb-credits {
   font-size: 13px;
   font-weight: 400;
@@ -1642,6 +1645,7 @@
   color: var(--modal-text);
   margin: 0 0 22px;
 }
+
 #win-projects .pb-caption {
   font-size: 11px;
   line-height: 1.5;
@@ -1649,6 +1653,7 @@
   color: var(--modal-muted);
   max-width: none;
 }
+
 
 
 </style>
@@ -2768,9 +2773,9 @@
       const L = lang === "fr" ? "fr" : "en";
       const wrap = pEl("div", "proj-layout proj-" + (p.layout || "cinema"));
 
-            /* Masthead façon PARADE */
-            const head = pEl("header", "proj-head");
-           const fhead = pEl("div", "proj-feature-head");
+                 /* Masthead façon PARADE */
+      const head = pEl("header", "proj-head");
+      const fhead = pEl("div", "proj-feature-head");
       const htext = pEl("div");
 
       if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
@@ -2779,7 +2784,6 @@
       head.appendChild(fhead);
       head.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(head);
-
 
 
       /* Blocs */
