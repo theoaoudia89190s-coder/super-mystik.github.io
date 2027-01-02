@@ -1851,6 +1851,24 @@
   padding-left: 0;
   text-indent: 0;
 }
+/* ===== CORRECTIFS PROJECTS ===== */
+
+/* le texte prend toute la ligne */
+#win-projects .proj-feature .pb-lead,
+#win-projects .proj-feature .pb-text,
+#win-projects .proj-feature .pb-pull {
+  max-width: 100% !important;
+  width: 100%;
+}
+
+/* la mosaïque a besoin d'une largeur */
+#win-projects .project-grid.mosaic { width: 100%; }
+
+/* titre : plus de débordement */
+#win-projects .proj-headline .proj-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 </style>
 </head>
@@ -2987,112 +3005,108 @@
       });
     }
 
-            function openProject(p) {
-      const body = document.getElementById("proj-body");
-      const title = document.getElementById("proj-title");
-      if (title) title.textContent = p[lang];
-      if (!body) return;
-      body.innerHTML = "";
+      function openProject(p) {
+  const body = document.getElementById("proj-body");
+  const title = document.getElementById("proj-title");
+  if (title) title.textContent = p[lang];
+  if (!body) return;
+  body.innerHTML = "";
 
-      const L = lang === "fr" ? "fr" : "en";
-      const wrap = pEl("div", "proj-layout proj-page proj-" + (p.layout || "cinema"));
+  const L = lang === "fr" ? "fr" : "en";
+  const wrap = pEl("div", "proj-layout proj-page proj-" + (p.layout || "cinema"));
 
-      /* --- Barre façon PARADE --- */
-      const strip = pEl("div", "proj-strip");
-      strip.appendChild(pEl("span", null, "Super.mystik · " + (p.kicker ? p.kicker[L] : "")));
-strip.appendChild(pEl("span", null, p.year || I18N[lang]["proj.year"]));
-strip.appendChild(pEl("span", null, I18N[lang]["proj.city"]));
+  /* --- Barre façon PARADE --- */
+  const strip = pEl("div", "proj-strip");
+  strip.appendChild(pEl("span", null, "Super.mystik · " + (p.kicker ? p.kicker[L] : "")));
+  strip.appendChild(pEl("span", null, p.year || I18N[lang]["proj.year"]));
+  strip.appendChild(pEl("span", null, I18N[lang]["proj.city"]));
+  wrap.appendChild(strip);
 
-      wrap.appendChild(strip);
+  /* --- Titre + deck, alignés sur le texte --- */
+  const mast = pEl("header", "proj-headline");
+  const hTitle = pEl("h2", "proj-title", p[L]);
+  hTitle.style.fontSize = "clamp(36px, 7vw, 84px)";
+  hTitle.style.whiteSpace = "normal";
+  hTitle.style.overflowWrap = "anywhere";
+  mast.appendChild(hTitle);
+  mast.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
+  wrap.appendChild(mast);
 
-      /* --- Titre + deck, alignés sur le texte --- */
-      const mast = pEl("header", "proj-headline");
-      const hTitle = pEl("h2", "proj-title", p[L]);
-     const len = (p[L] || "").length;
-hTitle.style.fontSize = len > 12 ? "clamp(36px, 7vw, 84px)" : "clamp(58px, 11.5vw, 132px)";
-hTitle.style.whiteSpace = "nowrap";
+  /* --- Section feature --- */
+  const feat = pEl("section", "proj-feature");
+  const fhead = pEl("div", "proj-feature-head");
+  const htext = pEl("div");
+  if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
+  htext.appendChild(pEl("h3", "proj-h", p[L]));
+  fhead.appendChild(htext);
+  feat.appendChild(fhead);
 
-
-      mast.appendChild(hTitle);
-      mast.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
-      wrap.appendChild(mast);
-
-      /* --- Section feature --- */
-      const feat = pEl("section", "proj-feature");
-      const fhead = pEl("div", "proj-feature-head");
-      const htext = pEl("div");
-      if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
-      htext.appendChild(pEl("h3", "proj-h", p[L]));
-      fhead.appendChild(htext);
-      feat.appendChild(fhead);
-
-      (p.blocks || []).forEach(function (b) {
-        if (b.type === "text") {
-          feat.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), b[L]));
-        } else if (b.type === "image") {
-          const fig = pEl("figure", "pb pb-image");
-          const im = pEl("img");
-          im.src = b.src;
-          im.alt = b[L] || "";
-          im.loading = "lazy";
-          fig.appendChild(im);
-          if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
-          feat.appendChild(fig);
-        } else if (b.type === "video") {
-          const fig = pEl("figure", "pb pb-video");
-          const v = pEl("video");
-          v.src = b.src;
-          v.autoplay = true;
-          v.loop = true;
-          v.muted = true;
-          v.playsInline = true;
-          v.preload = "metadata";
-          fig.appendChild(v);
-          if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
-          feat.appendChild(fig);
-        }
-      });
-
-      if (p.link) {
-        const a = pEl("a", "proj-cta");
-        a.href = p.link;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.appendChild(pEl("span", null, (p.linkLabel && p.linkLabel[L]) || "Lancer"));
-        a.appendChild(pEl("span", "proj-cta-arrow", "↗"));
-        feat.appendChild(a);
-      }
-
-      wrap.appendChild(feat);
-
-      /* --- Colophon --- */
-      const colo = pEl("div", "proj-colophon");
-      colo.appendChild(pEl("span", null, (p[L] || "").toUpperCase() + " · " + (p.year || "2026")));
-      colo.appendChild(pEl("span", null, "Super.mystik"));
-      wrap.appendChild(colo);
-
-      body.appendChild(wrap);
-
-      /* --- Mosaïque pour Playground (plates) et Voiles (spread) --- */
-            openWin("win-projects");
-
-      if (p.layout === "plates" || p.layout === "spread") {
-        const figs = Array.from(wrap.querySelectorAll(".pb-image"));
-        if (figs.length) {
-          const grid = pEl("div", "project-grid mosaic");
-          figs.forEach(function (f) { grid.appendChild(f); });
-          const lead = wrap.querySelector(".pb-lead");
-          if (lead && lead.nextSibling) wrap.insertBefore(grid, lead.nextSibling);
-          else wrap.appendChild(grid);
-
-          let tries = 0;
-          (function wait() {
-            if (grid.clientWidth > 0 || tries++ > 60) { layoutMosaic(grid); return; }
-            requestAnimationFrame(wait);
-          })();
-        }
-      }
+  (p.blocks || []).forEach(function (b) {
+    if (b.type === "text") {
+      feat.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), b[L]));
+    } else if (b.type === "image") {
+      const fig = pEl("figure", "pb pb-image");
+      const im = pEl("img");
+      im.src = b.src;
+      im.alt = b[L] || "";
+      im.loading = "lazy";
+      fig.appendChild(im);
+      if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
+      feat.appendChild(fig);
+    } else if (b.type === "video") {
+      const fig = pEl("figure", "pb pb-video");
+      const v = pEl("video");
+      v.src = b.src;
+      v.autoplay = true;
+      v.loop = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      fig.appendChild(v);
+      if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
+      feat.appendChild(fig);
     }
+  });
+
+  if (p.link) {
+    const a = pEl("a", "proj-cta");
+    a.href = p.link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.appendChild(pEl("span", null, (p.linkLabel && p.linkLabel[L]) || "Lancer"));
+    a.appendChild(pEl("span", "proj-cta-arrow", "↗"));
+    feat.appendChild(a);
+  }
+
+  wrap.appendChild(feat);
+
+  /* --- Colophon --- */
+  const colo = pEl("div", "proj-colophon");
+  colo.appendChild(pEl("span", null, (p[L] || "").toUpperCase() + " · " + (p.year || "2026")));
+  colo.appendChild(pEl("span", null, "Super.mystik"));
+  wrap.appendChild(colo);
+
+  body.appendChild(wrap);
+
+  openWin("win-projects");
+
+  /* --- Mosaïque Playground (plates) et Voiles (spread) --- */
+  if (p.layout === "plates" || p.layout === "spread") {
+    const figs = Array.from(feat.querySelectorAll(".pb-image"));
+    if (figs.length) {
+      const grid = pEl("div", "project-grid mosaic");
+      figs.forEach(function (f) { grid.appendChild(f); });
+      const lead = feat.querySelector(".pb-lead");
+      if (lead) lead.after(grid); else feat.appendChild(grid);
+
+      let tries = 0;
+      (function wait() {
+        if (grid.clientWidth > 0 || tries++ > 120) { layoutMosaic(grid); return; }
+        requestAnimationFrame(wait);
+      })();
+    }
+  }
+}
 
 
 
@@ -3135,8 +3149,7 @@ hTitle.style.whiteSpace = "nowrap";
       });
     });
 
-    /* ================= Mosaïque justifiée (galerie + archive) ================= */
-      function layoutMosaic(grid) {
+   function layoutMosaic(grid) {
   if (!grid) return;
   const GAP = 3;
   const TARGET_H = 230;
