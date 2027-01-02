@@ -1652,6 +1652,72 @@
   #win-projects .proj-launch .proj-deck { font-size: 14px; }
   #win-projects .proj-launch .pb-lead { max-width: 44ch; }
 
+/* ===== Structure projet façon PARADE (rétablie) ===== */
+#win-projects .proj-page { padding: 0 0 64px; }
+
+#win-projects .proj-strip {
+  display: flex; justify-content: space-between; gap: 18px;
+  padding: 11px 40px;
+  border-bottom: 1px solid var(--modal-separator);
+  font-size: 10px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--modal-muted);
+  white-space: nowrap; overflow: hidden;
+}
+#win-projects .proj-strip span:nth-child(2) { flex: 0 0 auto; }
+
+#win-projects .proj-headline { display: block; padding: 30px 40px 0; }
+#win-projects .proj-title {
+  font-size: clamp(42px, 9vw, 104px);
+  font-weight: 800; line-height: .82; letter-spacing: -.06em;
+  text-transform: uppercase; color: var(--modal-heading);
+  margin: 0 0 -0.06em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#win-projects .proj-headline .proj-deck {
+  font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: -.015em;
+  color: var(--modal-text); max-width: 40ch; margin: 18px 0 26px;
+}
+
+#win-projects .proj-feature { padding: 0 40px; margin-top: 56px; }
+#win-projects .proj-feature-head {
+  display: flex; align-items: baseline; gap: 18px;
+  padding-top: 14px; border-top: 0;
+}
+#win-projects .proj-colophon {
+  display: flex; justify-content: space-between; gap: 18px;
+  margin: 64px 40px 0; padding-top: 12px;
+  border-top: 1px solid var(--modal-separator);
+  font-size: 10px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--modal-muted);
+}
+
+/* Serious Game : plus de centrage, titre à la même échelle */
+#win-projects .proj-layout.proj-launch {
+  align-items: stretch; text-align: left; padding: 0;
+}
+#win-projects .proj-launch .proj-headline { padding: 30px 40px 0; }
+#win-projects .proj-launch .proj-title { font-size: clamp(42px, 9vw, 104px) !important; }
+#win-projects .proj-launch .proj-deck { text-align: left; max-width: 40ch; }
+#win-projects .proj-launch .pb-lead { text-align: left; max-width: none; }
+
+/* Mosaïque Playground / Voiles */
+#win-projects .project-grid.mosaic { display: block; position: relative; margin: 0; }
+#win-projects .project-grid.mosaic figure {
+  position: absolute; margin: 0; overflow: hidden; border-radius: 0; cursor: pointer;
+}
+#win-projects .project-grid.mosaic img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; border-radius: 0; box-shadow: none;
+}
+
+@media (max-width: 720px) {
+  #win-projects .proj-strip { padding: 10px 20px; font-size: 9px; letter-spacing: .12em; }
+  #win-projects .proj-strip span:first-child { display: none; }
+  #win-projects .proj-headline { padding: 22px 20px 0; }
+  #win-projects .proj-feature { padding: 0 20px; margin-top: 44px; }
+  #win-projects .proj-colophon { margin: 44px 20px 0; }
+}
 
 </style>
 </head>
@@ -2780,8 +2846,9 @@
       /* --- Titre + deck, alignés sur le texte --- */
       const mast = pEl("header", "proj-headline");
       const hTitle = pEl("h2", "proj-title", p[L]);
-      const len = (p[L] || "").length;
-      hTitle.style.fontSize = len > 12 ? "clamp(36px, 7vw, 84px)" : "clamp(58px, 11.5vw, 132px)";
+     const len = (p[L] || "").length;
+hTitle.style.fontSize = len > 12 ? "clamp(36px, 7vw, 84px)" : "clamp(58px, 11.5vw, 132px)";
+
       mast.appendChild(hTitle);
       mast.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(mast);
