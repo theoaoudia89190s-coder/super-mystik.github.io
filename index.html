@@ -538,20 +538,21 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
   }
 
-     /* pointes */
-  .i-flag       { top: 24%; left: 48%; }   /* pointe haut */
-  .i-cv         { top: 39%; left: 84%; }   /* pointe droite */
-  .i-parade     { top: 67%; left: 78%; }   /* pointe bas-droite */
-  .i-contact    { top: 67%; left: 18%; }   /* pointe bas-gauche */
-  .i-news       { top: 39%; left: 12%; }   /* pointe gauche */
+    /* pointes de l'étoile */
+  .i-flag       { top: 20%; left: 46%; }
+  .i-cv         { top: 36%; left: 86%; }
+  .i-parade     { top: 66%; left: 80%; }
+  .i-contact    { top: 66%; left: 14%; }
+  .i-news       { top: 36%; left: 8%; }
 
-  /* creux (entre les pointes) */
-  .i-gif        { top: 28%; left: 70%; }
-  .i-projects   { top: 54%; left: 88%; }
-  .i-instagram  { top: 75%; left: 59%; }
-  .i-youtube    { top: 75%; left: 37%; }
-  .i-archive    { top: 54%; left: 8%; }
-  .i-gallery    { top: 28%; left: 26%; }
+  /* creux, plus près du centre */
+  .i-gif        { top: 30%; left: 68%; }
+  .i-projects   { top: 52%; left: 88%; }
+  .i-instagram  { top: 76%; left: 58%; }
+  .i-youtube    { top: 76%; left: 36%; }
+  .i-archive    { top: 52%; left: 6%; }
+  .i-gallery    { top: 30%; left: 24%; }
+
 
 
   /* ---------- Menu contextuel ---------- */
@@ -1629,6 +1630,29 @@
     margin: 0;
     max-width: 40ch;
   }
+  /* ===== Titre aligné sur le texte (même point de départ) ===== */
+  #win-projects .proj-headline {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 30px 40px 0;
+  }
+  #win-projects .proj-headline .proj-title {
+    margin: 0;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  #win-projects .proj-headline .proj-deck {
+    margin: 0;
+    max-width: 40ch;
+  }
+
+  /* ===== Serious Game : titre réduit dans la fenêtre ===== */
+  #win-projects .proj-launch .proj-title {
+    font-size: clamp(32px, 5vw, 64px) !important;
+  }
+  #win-projects .proj-launch .proj-deck { font-size: 14px; }
+  #win-projects .proj-launch .pb-lead { max-width: 44ch; }
 
 
 </style>
@@ -2738,7 +2762,7 @@
       });
     }
 
-        function openProject(p) {
+            function openProject(p) {
       const body = document.getElementById("proj-body");
       const title = document.getElementById("proj-title");
       if (title) title.textContent = p[lang];
@@ -2755,8 +2779,8 @@
       strip.appendChild(pEl("span", null, "Nevers, ESAAB"));
       wrap.appendChild(strip);
 
-            /* --- Masthead façon PARADE --- */
-      const mast = pEl("header", "proj-masthead");
+      /* --- Titre + deck, alignés sur le texte --- */
+      const mast = pEl("header", "proj-headline");
       const hTitle = pEl("h2", "proj-title", p[L]);
       const len = (p[L] || "").length;
       hTitle.style.fontSize = len > 12 ? "clamp(36px, 7vw, 84px)" : "clamp(58px, 11.5vw, 132px)";
@@ -2764,8 +2788,7 @@
       mast.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(mast);
 
-
-           /* --- Section feature (sans numéro) --- */
+      /* --- Section feature --- */
       const feat = pEl("section", "proj-feature");
       const fhead = pEl("div", "proj-feature-head");
       const htext = pEl("div");
@@ -2821,7 +2844,7 @@
 
       body.appendChild(wrap);
 
-            /* Mosaïque pour Playground (plates) et Voiles (spread) */
+      /* --- Mosaïque pour Playground (plates) et Voiles (spread) --- */
       if (p.layout === "plates" || p.layout === "spread") {
         const figs = Array.from(wrap.querySelectorAll(".pb-image"));
         if (figs.length) {
@@ -2830,14 +2853,17 @@
           const lead = wrap.querySelector(".pb-lead");
           if (lead && lead.nextSibling) wrap.insertBefore(grid, lead.nextSibling);
           else wrap.appendChild(grid);
+
           openWin("win-projects");
-          setTimeout(function () { layoutMosaic(grid); }, 60);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { layoutMosaic(grid); });
+          });
           return;
         }
       }
       openWin("win-projects");
+    }
 
-}
 
 
     /* ================= Galerie : clic sur une photo ================= */
