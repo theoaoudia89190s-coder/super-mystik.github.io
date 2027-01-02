@@ -1569,11 +1569,14 @@
 
 #win-projects .proj-masthead { padding: 30px 40px 0; }
 #win-projects .proj-title {
-  font-size: clamp(58px, 11.5vw, 132px);
+  font-size: clamp(42px, 9vw, 104px);
   font-weight: 800; line-height: .82; letter-spacing: -.06em;
   text-transform: uppercase; color: var(--modal-heading);
-  margin: 0 0 -0.06em; overflow-wrap: anywhere;
+  margin: 0 0 -0.06em;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
+
 #win-projects .proj-masthead .proj-deck {
   font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: -.015em;
   color: var(--modal-text); max-width: 40ch; margin: 18px 0 26px;
@@ -2732,11 +2735,15 @@
       strip.appendChild(pEl("span", null, "Nevers, ESAAB"));
       wrap.appendChild(strip);
 
-      /* --- Masthead façon PARADE --- */
+            /* --- Masthead façon PARADE --- */
       const mast = pEl("header", "proj-masthead");
-      mast.appendChild(pEl("h2", "proj-title", p[L]));
+      const hTitle = pEl("h2", "proj-title", p[L]);
+      const len = (p[L] || "").length;
+      hTitle.style.fontSize = len > 12 ? "clamp(36px, 7vw, 84px)" : "clamp(58px, 11.5vw, 132px)";
+      mast.appendChild(hTitle);
       mast.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
       wrap.appendChild(mast);
+
 
       /* --- Section feature --- */
       const feat = pEl("section", "proj-feature");
@@ -2795,7 +2802,7 @@
 
       body.appendChild(wrap);
 
-      /* Mosaïque pour Playground (plates) et Voiles (spread) */
+            /* Mosaïque pour Playground (plates) et Voiles (spread) */
       if (p.layout === "plates" || p.layout === "spread") {
         const figs = Array.from(wrap.querySelectorAll(".pb-image"));
         if (figs.length) {
@@ -2805,14 +2812,12 @@
           if (lead && lead.nextSibling) wrap.insertBefore(grid, lead.nextSibling);
           else wrap.appendChild(grid);
           openWin("win-projects");
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () { layoutMosaic(grid); });
-          });
+          setTimeout(function () { layoutMosaic(grid); }, 60);
           return;
         }
       }
       openWin("win-projects");
-    }
+
 
 
 
@@ -2855,25 +2860,27 @@
     });
 
     /* ================= Mosaïque justifiée (galerie + archive) ================= */
-        function layoutMosaic(grid) {
+      function layoutMosaic(grid) {
   if (!grid) return;
   const GAP = 3;
   const TARGET_H = 230;
-  const figs = Array.from(grid.querySelectorAll("figure")).filter(function (f) {
-    return !f.classList.contains("is-hidden");
-  });
-  let raf = null;
 
+  function figs() {
+    return Array.from(grid.querySelectorAll("figure")).filter(function (f) {
+      return !f.classList.contains("is-hidden");
+    });
+  }
 
   function layout() {
     const W = grid.clientWidth;
-    if (!W) return;
-    const items = figs.map(function (fig) {
+    if (!W) return false;
+    const items = figs().map(function (fig) {
       const img = fig.querySelector("img");
       const w = (img && img.naturalWidth) || 4;
       const h = (img && img.naturalHeight) || 3;
       return { fig: fig, ratio: w / h };
     });
+    if (!items.length) { grid.style.height = "0px"; return true; }
 
     const rows = [];
     let row = [], sum = 0;
@@ -2881,11 +2888,7 @@
       row.push(it);
       sum += it.ratio;
       const h = (W - GAP * (row.length - 1)) / sum;
-      if (h <= TARGET_H || row.length === 4) {
-        rows.push({ items: row, h: h });
-        row = [];
-        sum = 0;
-      }
+      if (h <= TARGET_H || row.length === 4) { rows.push({ items: row, h: h }); row = []; sum = 0; }
     });
     if (row.length) {
       const fill = (W - GAP * (row.length - 1)) / sum;
@@ -2906,14 +2909,20 @@
       y += r.h + GAP;
     });
     grid.style.height = Math.max(0, y - GAP) + "px";
+    return true;
   }
 
+  let raf = null;
   function schedule() {
     if (raf) cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function () { raf = null; layout(); });
+    raf = requestAnimationFrame(function () {
+      raf = null;
+      if (layout()) return;
+      schedule();
+    });
   }
 
-  figs.forEach(function (fig) {
+  figs().forEach(function (fig) {
     const img = fig.querySelector("img");
     if (!img) return;
     if (img.complete && img.naturalWidth) { schedule(); return; }
@@ -2921,7 +2930,7 @@
     img.addEventListener("error", schedule, { once: true });
   });
 
-    if (window.ResizeObserver) {
+  if (window.ResizeObserver) {
     if (grid._ro) grid._ro.disconnect();
     grid._ro = new ResizeObserver(schedule);
     grid._ro.observe(grid);
@@ -2929,6 +2938,7 @@
   window.addEventListener("resize", schedule);
   schedule();
 }
+
 
 
     /* ================= Formulaire contact ================= */
