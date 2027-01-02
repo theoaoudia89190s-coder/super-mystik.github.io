@@ -2870,9 +2870,9 @@
         /* ================= Projets ================= */
     const PROJECTS = [
       {
-        id: "p3", layout: "cinema",
+        id: "p1", layout: "cinema",
         img: "filmsuede_obsession_logo.webp",
-   
+        fr:"Obsession", en:"Obsession",
       
         dfr: "Reproduction d'une bande annonce de film : ici Obsession, sorti en 2026. (en équipe)",
         den: "Reproduction of a movie trailer: Obsession, released in 2026. (team project)",
@@ -2883,7 +2883,7 @@
         ]
       },
       {
-        id: "p4", layout: "plates",
+        id: "p2", layout: "plates",
         img: "SIMKA_kussikussi_logo.webp",
         fr: "Playground", en: "Playground",
      
@@ -2907,9 +2907,9 @@
         ]
       },
       {
-        id: "p2", layout: "split",
+        id: "p3", layout: "split",
         img: "festivaldesirdesirs_logo.webp",
-        
+          fr: "Désir... désirs", en:"",
        
         dfr: "Réalisation d'un teaser vidéo pour un festival LGBTQIA+. (en équipe)",
         den: "Direction of a video teaser for an LGBTQIA+ festival. (team project)",
@@ -2921,9 +2921,9 @@
         ]
       },
       {
-        id: "p1", layout: "launch",
+        id: "p4", layout: "launch",
         img: "jeuserieux_ecoute_logo.webp",
-      
+         fr: "Serious game", en:"",
        
         dfr: "Création d'un jeu sérieux (serious game) pour le conseil départemental de la Nièvre, pour permettre aux jeunes de découvrir les aides auxquelles ils peuvent prétendre : ici l'aide à l'écoute. (en équipe)",
         den: "Creation of a serious game for the Nièvre department council, helping young people discover the support they are entitled to: here, listening support. (team project)",
@@ -3037,7 +3037,7 @@
   const fhead = pEl("div", "proj-feature-head");
   const htext = pEl("div");
   if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
-  htext.appendChild(pEl("h3", "proj-h", p[L]));
+  htext.appendChild(pEl("p", "proj-h", p[L]));
   fhead.appendChild(htext);
   feat.appendChild(fhead);
 
@@ -3090,22 +3090,32 @@
 
   openWin("win-projects");
 
-  /* --- Mosaïque Playground (plates) et Voiles (spread) --- */
-  if (p.layout === "plates" || p.layout === "spread") {
-    const figs = Array.from(feat.querySelectorAll(".pb-image"));
-    if (figs.length) {
-      const grid = pEl("div", "project-grid mosaic");
-      figs.forEach(function (f) { grid.appendChild(f); });
-      const lead = feat.querySelector(".pb-lead");
-      if (lead) lead.after(grid); else feat.appendChild(grid);
+  /* --- Mosaïque par groupes d'images consécutives (plates / spread) --- */
+if (p.layout === "plates" || p.layout === "spread") {
+  const kids = Array.from(feat.children);
+  let group = [];
 
-      let tries = 0;
-      (function wait() {
-        if (grid.clientWidth > 0 || tries++ > 120) { layoutMosaic(grid); return; }
-        requestAnimationFrame(wait);
-      })();
+  const flush = function () {
+    if (!group.length) return;
+    const grid = pEl("div", "project-grid mosaic");
+    group[0].before(grid);
+    group.forEach(function (f) { grid.appendChild(f); });
+    let tries = 0;
+    (function wait() {
+      if (grid.clientWidth > 0 || tries++ > 120) { layoutMosaic(grid); return; }
+      requestAnimationFrame(wait);
+    })();
+    group = [];
+  };
+
+  kids.forEach(function (el) {
+    if (el.classList.contains("pb-image")) {
+      group.push(el);
+    } else {
+      flush();
     }
-  }
+  });
+  flush();
 }
 
 
