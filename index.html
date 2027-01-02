@@ -1554,106 +1554,58 @@
   text-align: left;
   background: linear-gradient(180deg, transparent, rgba(0,0,0,.65));
 }
-/* ===== PROJECTS : en-tête aligné comme PARADE, sans numéro ===== */
-#win-projects .proj-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  padding-top: 0;
-  border-top: 0;
+/* ===== PROJECTS : structure complète façon PARADE ===== */
+#win-projects .proj-page { padding: 0 0 64px; }
+
+#win-projects .proj-strip {
+  display: flex; justify-content: space-between; gap: 18px;
+  padding: 11px 40px;
+  border-bottom: 1px solid var(--modal-separator);
+  font-size: 10px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--modal-muted);
+  white-space: nowrap; overflow: hidden;
+}
+#win-projects .proj-strip span:nth-child(2) { flex: 0 0 auto; }
+
+#win-projects .proj-masthead { padding: 30px 40px 0; }
+#win-projects .proj-title {
+  font-size: clamp(58px, 11.5vw, 132px);
+  font-weight: 800; line-height: .82; letter-spacing: -.06em;
+  text-transform: uppercase; color: var(--modal-heading);
+  margin: 0 0 -0.06em; overflow-wrap: anywhere;
+}
+#win-projects .proj-masthead .proj-deck {
+  font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: -.015em;
+  color: var(--modal-text); max-width: 40ch; margin: 18px 0 26px;
 }
 
+#win-projects .proj-feature { padding: 0 40px; margin-top: 56px; }
 #win-projects .proj-feature-head {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  width: 100%;
-  padding-top: 14px;
-  border-top: 2px solid var(--modal-heading);
+  display: flex; align-items: baseline; gap: 18px;
+  padding-top: 14px; border-top: 2px solid var(--modal-heading);
 }
-
+#win-projects .proj-num {
+  flex: 0 0 auto; font-size: clamp(30px, 4.2vw, 46px); font-weight: 800;
+  line-height: 1; letter-spacing: -.05em; color: var(--modal-heading);
+  font-variant-numeric: tabular-nums;
+}
 #win-projects .proj-feature-head > div { min-width: 0; }
 
-#win-projects .proj-kicker {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--modal-muted);
-  margin: 0 0 4px;
+#win-projects .proj-colophon {
+  display: flex; justify-content: space-between; gap: 18px;
+  margin: 64px 40px 0; padding-top: 12px;
+  border-top: 1px solid var(--modal-separator);
+  font-size: 10px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--modal-muted);
 }
 
-#win-projects .proj-h {
-  font-size: clamp(24px, 3.4vw, 38px);
-  font-weight: 800;
-  line-height: .95;
-  letter-spacing: -.04em;
-  text-transform: uppercase;
-  color: var(--modal-heading);
-  margin: 0;
+@media (max-width: 720px) {
+  #win-projects .proj-strip { padding: 10px 20px; font-size: 9px; letter-spacing: .12em; }
+  #win-projects .proj-strip span:first-child { display: none; }
+  #win-projects .proj-masthead { padding: 22px 20px 0; }
+  #win-projects .proj-feature { padding: 0 20px; margin-top: 44px; }
+  #win-projects .proj-colophon { margin: 44px 20px 0; }
 }
-
-#win-projects .proj-deck {
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -.015em;
-  color: var(--modal-text);
-  max-width: none;
-  margin: 18px 0 26px;
-}
-
-#win-projects .pb-text {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.015em;
-  color: var(--modal-text);
-  max-width: none;
-  margin: 0 0 22px;
-}
-
-#win-projects .pb-lead {
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.015em;
-  color: var(--modal-text);
-  max-width: none;
-  margin: 22px 0 30px;
-}
-
-#win-projects .pb-pull {
-  margin: 34px 0 0;
-  padding: 0 0 0 18px;
-  border-left: 2px solid var(--modal-heading);
-  font-size: clamp(18px, 2.4vw, 26px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -.03em;
-  color: var(--modal-heading);
-  max-width: none;
-}
-
-#win-projects .pb-credits {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -.01em;
-  text-transform: none;
-  color: var(--modal-text);
-  margin: 0 0 22px;
-}
-
-#win-projects .pb-caption {
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: .01em;
-  color: var(--modal-muted);
-  max-width: none;
-}
-
 
 
 </style>
@@ -2763,7 +2715,7 @@
       });
     }
 
-    function openProject(p) {
+        function openProject(p) {
       const body = document.getElementById("proj-body");
       const title = document.getElementById("proj-title");
       if (title) title.textContent = p[lang];
@@ -2771,25 +2723,34 @@
       body.innerHTML = "";
 
       const L = lang === "fr" ? "fr" : "en";
-      const wrap = pEl("div", "proj-layout proj-" + (p.layout || "cinema"));
+      const wrap = pEl("div", "proj-layout proj-page proj-" + (p.layout || "cinema"));
 
-                 /* Masthead façon PARADE */
-      const head = pEl("header", "proj-head");
+      /* --- Barre façon PARADE --- */
+      const strip = pEl("div", "proj-strip");
+      strip.appendChild(pEl("span", null, "Super.mystik · " + (p.kicker ? p.kicker[L] : "")));
+      strip.appendChild(pEl("span", null, p.year || "2026"));
+      strip.appendChild(pEl("span", null, "Nevers, ESAAB"));
+      wrap.appendChild(strip);
+
+      /* --- Masthead façon PARADE --- */
+      const mast = pEl("header", "proj-masthead");
+      mast.appendChild(pEl("h2", "proj-title", p[L]));
+      mast.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
+      wrap.appendChild(mast);
+
+      /* --- Section feature --- */
+      const feat = pEl("section", "proj-feature");
       const fhead = pEl("div", "proj-feature-head");
+      fhead.appendChild(pEl("span", "proj-num", p.num || "01"));
       const htext = pEl("div");
-
       if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
-      htext.appendChild(pEl("h2", "proj-h", p[L]));
+      htext.appendChild(pEl("h3", "proj-h", p[L]));
       fhead.appendChild(htext);
-      head.appendChild(fhead);
-      head.appendChild(pEl("p", "proj-deck", p["d" + L] || ""));
-      wrap.appendChild(head);
+      feat.appendChild(fhead);
 
-
-      /* Blocs */
       (p.blocks || []).forEach(function (b) {
         if (b.type === "text") {
-          wrap.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), b[L]));
+          feat.appendChild(pEl("p", "pb pb-text pb-" + (b.role || "body"), b[L]));
         } else if (b.type === "image") {
           const fig = pEl("figure", "pb pb-image");
           const im = pEl("img");
@@ -2798,7 +2759,7 @@
           im.loading = "lazy";
           fig.appendChild(im);
           if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
-          wrap.appendChild(fig);
+          feat.appendChild(fig);
         } else if (b.type === "video") {
           const fig = pEl("figure", "pb pb-video");
           const v = pEl("video");
@@ -2810,11 +2771,10 @@
           v.preload = "metadata";
           fig.appendChild(v);
           if (b[L]) fig.appendChild(pEl("figcaption", null, b[L]));
-          wrap.appendChild(fig);
+          feat.appendChild(fig);
         }
       });
 
-      /* Bouton de lancement (Serious Game) */
       if (p.link) {
         const a = pEl("a", "proj-cta");
         a.href = p.link;
@@ -2822,11 +2782,18 @@
         a.rel = "noopener";
         a.appendChild(pEl("span", null, (p.linkLabel && p.linkLabel[L]) || "Lancer"));
         a.appendChild(pEl("span", "proj-cta-arrow", "↗"));
-        wrap.appendChild(a);
+        feat.appendChild(a);
       }
 
+      wrap.appendChild(feat);
 
-            body.appendChild(wrap);
+      /* --- Colophon --- */
+      const colo = pEl("div", "proj-colophon");
+      colo.appendChild(pEl("span", null, (p[L] || "").toUpperCase() + " · " + (p.year || "2026")));
+      colo.appendChild(pEl("span", null, "Super.mystik"));
+      wrap.appendChild(colo);
+
+      body.appendChild(wrap);
 
       /* Mosaïque pour Playground (plates) et Voiles (spread) */
       if (p.layout === "plates" || p.layout === "spread") {
@@ -2834,26 +2801,18 @@
         if (figs.length) {
           const grid = pEl("div", "project-grid mosaic");
           figs.forEach(function (f) { grid.appendChild(f); });
-
           const lead = wrap.querySelector(".pb-lead");
-          if (lead && lead.nextSibling) {
-            wrap.insertBefore(grid, lead.nextSibling);
-          } else {
-            wrap.appendChild(grid);
-          }
-
+          if (lead && lead.nextSibling) wrap.insertBefore(grid, lead.nextSibling);
+          else wrap.appendChild(grid);
           openWin("win-projects");
           requestAnimationFrame(function () {
             requestAnimationFrame(function () { layoutMosaic(grid); });
           });
-        } else {
-          openWin("win-projects");
+          return;
         }
-      } else {
-        openWin("win-projects");
       }
+      openWin("win-projects");
     }
-
 
 
 
