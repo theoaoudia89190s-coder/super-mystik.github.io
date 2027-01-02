@@ -538,17 +538,19 @@
     text-shadow: 0 1px 3px rgba(0,0,0,.85);
   }
 
-    .i-flag       { top: 24%; left: 48%; }
+     /* pointes */
+  .i-flag       { top: 24%; left: 48%; }   /* pointe haut */
+  .i-cv         { top: 39%; left: 84%; }   /* pointe droite */
+  .i-parade     { top: 67%; left: 78%; }   /* pointe bas-droite */
+  .i-contact    { top: 67%; left: 18%; }   /* pointe bas-gauche */
+  .i-news       { top: 39%; left: 12%; }   /* pointe gauche */
+
+  /* creux (entre les pointes) */
   .i-gif        { top: 28%; left: 70%; }
-  .i-cv         { top: 39%; left: 84%; }
   .i-projects   { top: 54%; left: 88%; }
-  .i-parade     { top: 67%; left: 78%; }
   .i-instagram  { top: 75%; left: 59%; }
   .i-youtube    { top: 75%; left: 37%; }
-  .i-contact    { top: 67%; left: 18%; }
-
- .i-news       { top: 54%; left: 8%; }
-  .i-archive    { top: 39%; left: 12%; }
+  .i-archive    { top: 54%; left: 8%; }
   .i-gallery    { top: 28%; left: 26%; }
 
 
@@ -1585,9 +1587,11 @@
 
 #win-projects .proj-feature { padding: 0 40px; margin-top: 56px; }
 #win-projects .proj-feature-head {
-  display: flex; align-items: baseline; gap: 18px;
-  padding-top: 14px; border-top: 2px solid var(--modal-heading);
-}
+    display: flex; align-items: baseline; gap: 18px;
+    padding-top: 14px;
+    border-top: 0;
+  }
+
 #win-projects .proj-num {
   flex: 0 0 auto; font-size: clamp(30px, 4.2vw, 46px); font-weight: 800;
   line-height: 1; letter-spacing: -.05em; color: var(--modal-heading);
@@ -1610,6 +1614,21 @@
   #win-projects .proj-feature { padding: 0 20px; margin-top: 44px; }
   #win-projects .proj-colophon { margin: 44px 20px 0; }
 }
+  /* Titre de projet aligné sur le texte de l'œuvre */
+  #win-projects .proj-headline {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding: 30px 40px 0;
+  }
+  #win-projects .proj-headline .proj-title {
+    margin: 0;
+    flex: 0 0 auto;
+  }
+  #win-projects .proj-headline .proj-deck {
+    margin: 0;
+    max-width: 40ch;
+  }
 
 
 </style>
@@ -2746,10 +2765,9 @@
       wrap.appendChild(mast);
 
 
-      /* --- Section feature --- */
+           /* --- Section feature (sans numéro) --- */
       const feat = pEl("section", "proj-feature");
       const fhead = pEl("div", "proj-feature-head");
-      fhead.appendChild(pEl("span", "proj-num", p.num || "01"));
       const htext = pEl("div");
       if (p.kicker) htext.appendChild(pEl("p", "proj-kicker", p.kicker[L]));
       htext.appendChild(pEl("h3", "proj-h", p[L]));
