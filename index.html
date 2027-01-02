@@ -2875,7 +2875,7 @@
         /* ================= Projets ================= */
     const PROJECTS = [
       {
-        id: "p1", year:"NEVERS · 2026", author: "super.mystik",  layout: "cinema",
+        id: "p1", year:"2026", city:"NEVERS",author: "super.mystik",  layout: "cinema",
         img: "filmsuede_obsession_logo.webp",
         fr:"Obsession", en:"Obsession",
       
@@ -2888,7 +2888,7 @@
         ]
       },
       {
-        id: "p2", year:"BJORKO (AALAND), SUEDE, FINLANDE · 2025", author: "Pour l'espace public, Suède · SIMKA & super.mystik",layout: "plates",
+        id: "p2", year:"2025", city:"BJORKO (AALAND), SUEDE, FINLANDE", author: "SIMKA & super.mystik",layout: "plates",
         img: "SIMKA_kussikussi_logo.webp",
         fr: "Playground", en: "Playground",
      
@@ -2912,7 +2912,7 @@
         ]
       },
       {
-        id: "p3", year:"NEVERS · 2026", author: "Pour Cinémas Studios · DSAA1 (2026-2028) & super.mystik · DIRECTIRCE ARTISTIQUE : MAYUKO MEYER",layout: "split",
+        id: "p3", year:"2026", city:"NEVERS", author: "DSAA1 (2026-2028) & super.mystik · DIRECTIRCE ARTISTIQUE : MAYUKO MEYER",layout: "split",
         img: "festivaldesirdesirs_logo.webp",
           fr: "Désir... désirs", en:"",
        
@@ -2926,7 +2926,7 @@
         ]
       },
       {
-        id: "p4", year:" NEVERS · 2026", author:"Pour le Conseil Départemental de la Nièvre · supermystik",layout:"launch",
+        id: "p4", year:"2026", city:"NEVERS", author:"supermystik",layout:"launch",
         img: "jeuserieux_ecoute_logo.webp",
          fr: "Serious game", en:"",
        
@@ -2940,7 +2940,7 @@
         ]
       },
       {
-        id: "p5", year:"NEVERS · 2024", author:"ALBAN-PAUL VALMARY & super.mystik", layout: "spread",
+        id: "p5", year:"2024", city:"NEVERS", author:"ALBAN-PAUL VALMARY & super.mystik", layout: "spread",
         img: "workshop_voiles_logo.webp",
         fr: "Voiles de gabarres", en:"",
         
@@ -3022,7 +3022,7 @@
 
   /* --- Barre façon PARADE --- */
   const strip = pEl("div", "proj-strip");
-  strip.appendChild(pEl("span", null, (p.author || "Super.mystik") + " · " + (p.kicker ? p.kicker[L] : "")));
+  strip.appendChild(pEl("span", null, (p.author || "Super.mystik") + (p.kicker ? p.kicker[L] : "")));
 strip.appendChild(pEl("span", null, p.year || I18N[lang]["proj.year"]));
 strip.appendChild(pEl("span", null, p.city ? p.city[L] : I18N[lang]["proj.city"]));
 
