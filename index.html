@@ -1631,21 +1631,19 @@
     max-width: 40ch;
   }
   /* ===== Titre aligné sur le texte (même point de départ) ===== */
-  #win-projects .proj-headline {
-    display: flex;
-    align-items: baseline;
-    gap: 18px;
+    #win-projects .proj-headline {
+    display: block;
     padding: 30px 40px 0;
   }
   #win-projects .proj-headline .proj-title {
-    margin: 0;
-    flex: 0 0 auto;
+    margin: 0 0 -0.06em;
     white-space: nowrap;
   }
   #win-projects .proj-headline .proj-deck {
-    margin: 0;
+    margin: 18px 0 26px;
     max-width: 40ch;
   }
+
 
   /* ===== Serious Game : titre réduit dans la fenêtre ===== */
   #win-projects .proj-launch .proj-title {
@@ -2845,6 +2843,8 @@
       body.appendChild(wrap);
 
       /* --- Mosaïque pour Playground (plates) et Voiles (spread) --- */
+            openWin("win-projects");
+
       if (p.layout === "plates" || p.layout === "spread") {
         const figs = Array.from(wrap.querySelectorAll(".pb-image"));
         if (figs.length) {
@@ -2854,15 +2854,15 @@
           if (lead && lead.nextSibling) wrap.insertBefore(grid, lead.nextSibling);
           else wrap.appendChild(grid);
 
-          openWin("win-projects");
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () { layoutMosaic(grid); });
-          });
-          return;
+          let tries = 0;
+          (function wait() {
+            if (grid.clientWidth > 0 || tries++ > 60) { layoutMosaic(grid); return; }
+            requestAnimationFrame(wait);
+          })();
         }
       }
-      openWin("win-projects");
     }
+
 
 
 
